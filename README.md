@@ -53,9 +53,9 @@ The model uses an ImageNet-pretrained **ResNet50** backbone enhanced with a **CB
 | Phase | Epochs | What's Trained | Learning Rate |
 |:-----:|:------:|:---------------|:-------------:|
 | **1** | 1–15 | Classifier head + CBAM only (backbone frozen) | Head: `1e-3`, Backbone: frozen |
-| **2** | 16–30 | All layers (full fine-tuning) | `1e-5` (cosine annealing) |
+| **2** | 16–30 | All layers (full fine-tuning) | Backbone: `1e-5`, Head + CBAM: `5e-5` (cosine annealing) |
 
-**Additional techniques:** Weighted CrossEntropy for class imbalance, label smoothing (0.1), cosine annealing LR scheduler with warmup, early stopping on validation macro F1.
+**Additional techniques:** Weighted CrossEntropy for class imbalance, label smoothing (0.1), cosine annealing LR scheduler, early stopping on validation macro F1.
 
 ---
 
@@ -75,7 +75,7 @@ The model uses an ImageNet-pretrained **ResNet50** backbone enhanced with a **CB
   <img src="outputs/confusion_matrix.png" alt="Confusion Matrix" width="550"/>
 </p>
 
-> Normalized confusion matrix on the held-out test set showing per-class classification performance across all four AD stages.
+> Confusion matrix on the held-out test set (raw counts with row-wise percentages) showing per-class classification performance across the three stages shown (CN, MCI, AD).
 
 ### ROC Curves
 
@@ -97,7 +97,7 @@ This project prioritizes **clinical interpretability** — understanding *why* t
   <img src="outputs/stage_comparison_gradcam.png" alt="Grad-CAM Stage Comparison" width="750"/>
 </p>
 
-> Grad-CAM attention heatmaps overlaid on FDG-PET slices across all four stages. The heatmaps highlight regions driving the model's predictions — in AD, attention concentrates on the **posterior cingulate cortex (PCC)**, **temporal-parietal cortex**, and **hippocampus**, consistent with known patterns of hypometabolism in Alzheimer's disease.
+> Grad-CAM attention heatmaps overlaid on FDG-PET slices across the three stages shown (CN, MCI, AD). The heatmaps highlight regions driving the model's predictions — in AD, attention concentrates on the **posterior cingulate cortex (PCC)**, **temporal-parietal cortex**, and **hippocampus**, consistent with known patterns of hypometabolism in Alzheimer's disease.
 
 ### Explainability Methods
 
