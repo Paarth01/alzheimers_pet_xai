@@ -53,9 +53,9 @@ The model uses an ImageNet-pretrained **ResNet50** backbone enhanced with a **CB
 | Phase | Epochs | What's Trained | Learning Rate |
 |:-----:|:------:|:---------------|:-------------:|
 | **1** | 1–15 | Classifier head + CBAM only (backbone frozen) | Head: `1e-3`, Backbone: frozen |
-| **2** | 16–30 | All layers (full fine-tuning) | `1e-5` (cosine annealing) |
+| **2** | 16–30 | All layers (full fine-tuning) | Backbone: `1e-5`, Head + CBAM: `5e-5` (cosine annealing) |
 
-**Additional techniques:** Weighted CrossEntropy for class imbalance, label smoothing (0.1), cosine annealing LR scheduler with warmup, early stopping on validation macro F1.
+**Additional techniques:** Weighted CrossEntropy for class imbalance, label smoothing (0.1), cosine annealing LR scheduler, early stopping on validation macro F1.
 
 ---
 
